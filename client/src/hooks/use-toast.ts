@@ -1,3 +1,4 @@
+// Inspired by react-hot-toast library
 import * as React from "react"
 
 import type {
@@ -103,7 +104,7 @@ export const reducer = (state: State, action: Action): State => {
       return {
         ...state,
         toasts: state.toasts.map((t) =>
-          t.id === toastId || toastId === undefined
+          t.id === toastId || action.toastId === undefined
             ? {
                 ...t,
                 open: false,
@@ -162,7 +163,7 @@ function toast({ ...props }: Toast) {
   })
 
   return {
-    id: id,
+    id,
     dismiss,
     update,
   }
