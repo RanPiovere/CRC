@@ -1,4 +1,5 @@
-FROM maven:3.8.5-openjdk-17-slim AS build
+# Сборка с Maven + JDK 17
+FROM maven:3.9.3-eclipse-temurin-17 AS build
 WORKDIR /app
 COPY pom.xml .
 COPY order-service/pom.xml order-service/
@@ -8,7 +9,8 @@ RUN mvn dependency:go-offline -B
 COPY . .
 RUN mvn clean package -DskipTests
 
-FROM openjdk:17-jdk-slim
+# Финальный образ только с JDK
+FROM eclipse-temurin:17-jdk
 WORKDIR /app
 ARG SERVICE_NAME
 COPY --from=build /app/${SERVICE_NAME}/target/*.jar app.jar
